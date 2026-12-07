@@ -13,7 +13,10 @@ Alle lesstof, flashcards, quiz, hand-outs, het marketingplan GreenRide en oefent
 
 ## Toetsen en deadlines
 <!-- planner: relevante regels uit [[agenda]] + leerplanning -->
-- **Casetentamen** (135 minuten): toepassing van marketingconcepten op een casus. Stof: alle lespresentaties, de praktijkopdrachten en Tuten (2025). Hulpmiddelen: n.v.t. Datum nog niet bekend (op de dia: "[invullen docent]"; komt na lesweek 11). #vraag
+- **Casetentamen** (135 minuten): toepassing van marketingconcepten op een casus. Stof: alle lespresentaties, de praktijkopdrachten en Tuten (2025). Hulpmiddelen: n.v.t. (volgens het proeftentamen: geen woordenboek, wel een niet-grafische rekenmachine). 📅 2026-12-08
+
+## Tentamenboekje (A4, om te printen)
+[[marketing-tentamenboekje.pdf]]: alle stof van LW01–LW11 in één boekje: het tentamen in het kort, leerplan, alle modellen op één pagina, 10 delen stof, het proeftentamen met voorbeeldantwoorden, alle begrippen van A tot Z en een laatste check. Bron-HTML: `marketing-tentamenboekje.html`.
 
 ## Leerdoelen
 1. Benoem welke rol marketing speelt binnen organisaties en bij het creëren van klantwaarde in een digitale wereld.

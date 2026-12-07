@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Marketing samenvatting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<!--FONTS-->
+<style>
+/* Korte samenvatting: doorlopende tekst, elk deel een kopbalk, compacte tabellen en kaders. */
+:root{
+  --inkt:#1b2230; --zacht:#596273; --lijn:#d5dae2; --vlak:#f4f6f8;
+  --accent:#0d6870; --accent-licht:#e4f1f1; --accent-donker:#09474d;
+  --waarschuw:#a8402c; --waarschuw-licht:#fbebe6;
+  --f-kop:"Bricolage Grotesque","Carlito","Liberation Sans",sans-serif;
+  --f-tekst:"Source Serif 4","Caladea","Liberation Serif",Georgia,serif;
+  --f-ui:"Source Sans 3","Carlito","Liberation Sans",Arial,sans-serif;
+}
+@page{size:A4;margin:15mm 16mm 17mm 16mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--inkt)}
+body{font-family:var(--f-tekst);font-size:10.2pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4{font-family:var(--f-kop);line-height:1.15;margin:0;color:var(--inkt)}
+h3{font-size:12pt;font-weight:700;margin:9pt 0 3pt;color:var(--accent-donker);break-after:avoid}
+h4{font-size:10.6pt;font-weight:700;margin:8pt 0 3pt;break-after:avoid}
+p{margin:0 0 5pt}
+ul,ol{margin:0 0 6pt;padding-left:14pt}
+li{margin:0 0 2.2pt}
+li::marker{color:var(--accent)}
+strong{font-weight:650}
+.ster{color:#8a6a00;font-family:var(--f-ui);font-weight:700}
+.klein{font-size:8.2pt;color:var(--zacht)}
+
+/* deel-kop */
+.deel{break-before:page}
+.deel.nieuw{break-before:page;margin-top:0}
+.deel-kop{display:flex;align-items:baseline;gap:9pt;border-top:3pt solid var(--accent);padding-top:6pt;margin-bottom:8pt;break-after:avoid}
+.deel-kop .nr{font-family:var(--f-kop);font-weight:800;font-size:22pt;color:var(--accent)}
+.deel-kop h2{font-size:22pt;font-weight:800;letter-spacing:-.01em;flex:1}
+.deel-kop .lw{font-family:var(--f-ui);font-size:8.8pt;font-weight:700;color:var(--zacht);letter-spacing:.04em;white-space:nowrap}
+.kern{font-size:10.6pt;margin-bottom:8pt;padding:7pt 10pt;background:var(--vlak);border-radius:3pt;break-inside:avoid}
+
+/* kaders */
+.kader{border-radius:3pt;padding:7pt 10pt 6pt;margin:9pt 0;break-inside:avoid;font-size:9.8pt}
+.kader > :last-child{margin-bottom:0}
+.kader .label{font-family:var(--f-ui);font-size:8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2pt;display:block}
+.kader.tentamen{background:var(--accent-licht);border-left:3pt solid var(--accent)}
+.kader.tentamen .label{color:var(--accent-donker)}
+.kader.valkuil{background:var(--waarschuw-licht);border-left:3pt solid var(--waarschuw)}
+.kader.valkuil .label{color:var(--waarschuw)}
+
+/* tabellen */
+table{border-collapse:collapse;width:100%;margin:4pt 0 8pt;font-family:var(--f-ui);font-size:9.4pt;line-height:1.32}
+th{text-align:left;font-weight:700;color:var(--accent-donker);border-bottom:1.1pt solid var(--accent);padding:2pt 5pt 2pt 0;vertical-align:bottom}
+td{border-bottom:0.6pt solid var(--lijn);padding:3pt 7pt 3pt 0;vertical-align:top}
+tr{break-inside:avoid}
+td:first-child{font-weight:600;white-space:nowrap}
+td.wrap{white-space:normal}
+
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:4pt 16pt}
+.twee > *{min-width:0}
+.blok{break-inside:avoid}
+.figuur{break-inside:avoid;margin:3pt 0 5pt}
+.figuur svg{display:block;max-width:100%;height:auto}
+.stappen{display:flex;flex-wrap:wrap;gap:4pt;margin:4pt 0 8pt;font-family:var(--f-ui);font-size:9.2pt}
+.stap{background:var(--accent-licht);border-radius:3pt;padding:3pt 7pt}
+.stap b{color:var(--accent-donker)}
+.pijl{align-self:center;color:var(--accent);font-weight:700}
+
+.swot{display:grid;grid-template-columns:auto 1fr 1fr;border:1pt solid var(--inkt);font-family:var(--f-ui);font-size:9.2pt;margin:3pt 0 5pt;break-inside:avoid}
+.swot > div{padding:4pt 7pt;border:0.6pt solid var(--lijn)}
+.swot .kop{background:var(--vlak);font-weight:700;color:var(--accent-donker)}
+.swot .rij{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;background:var(--vlak);font-weight:700;color:var(--accent-donker);padding:3pt 2pt}
+.swot b{display:block}
+
+/* omslag */
+.omslag{height:297mm;width:210mm;position:relative;overflow:hidden;background:var(--accent-donker);color:#fff;padding:24mm 20mm 20mm}
+.omslag *{color:#fff}
+.omslag .boven{font-family:var(--f-ui);font-size:9pt;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.omslag h1{font-size:54pt;font-weight:800;letter-spacing:-.025em;line-height:.95;margin-top:44mm}
+.omslag h1 span{display:block;color:#9fd9d6}
+.omslag .onder{font-family:var(--f-kop);font-size:15pt;font-weight:500;margin-top:10mm;max-width:140mm;line-height:1.3}
+.omslag .inh{margin-top:14mm;font-family:var(--f-ui);font-size:10pt;line-height:1.55;columns:2;column-gap:12mm;max-width:150mm;opacity:.92}
+.omslag .inh b{color:#9fd9d6;display:inline-block;width:9mm}
+.omslag .feiten{position:absolute;left:20mm;right:20mm;bottom:20mm;display:grid;grid-template-columns:repeat(4,1fr);gap:8mm;border-top:0.8pt solid rgba(255,255,255,.45);padding-top:6mm;font-family:var(--f-ui)}
+.omslag .feiten b{display:block;font-family:var(--f-kop);font-size:20pt;font-weight:800;line-height:1.05;margin-bottom:2pt}
+.omslag .feiten span{font-size:8.6pt;opacity:.85;line-height:1.3;display:block}
+.omslag .mix{position:absolute;right:-26mm;top:58mm;width:120mm;opacity:.16}
+
+/* modellen */
+.modellen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5pt;font-family:var(--f-ui);font-size:7.9pt;line-height:1.28}
+.model{border:0.8pt solid var(--lijn);border-radius:3pt;padding:4pt 6pt;break-inside:avoid}
+.model h4{font-size:8.8pt;margin:0 0 2pt;color:var(--accent-donker)}
+.model ol,.model ul{padding-left:11pt;margin:0}
+.model li{margin:0}
+.model p{margin:0}
+.model .lw{float:right;font-size:7pt;color:var(--zacht);font-weight:600}
+.titel-pagina{border-top:2.5pt solid var(--accent);padding-top:5pt;margin-bottom:6pt}
+.titel-pagina h2{font-size:19pt;font-weight:800}
+.titel-pagina p{font-family:var(--f-ui);font-size:8.5pt;color:var(--zacht);margin:2pt 0 0}
+
+/* begrippen */
+.begrippen{column-count:2;column-gap:9mm;font-size:9pt;line-height:1.36}
+.begrippen p{margin:0 0 3.4pt;break-inside:avoid}
+.begrippen b{font-family:var(--f-ui);font-weight:700}
+.begrippen .letter{font-family:var(--f-kop);font-weight:800;font-size:13pt;color:var(--accent);margin:4pt 0 1pt;break-after:avoid;border-bottom:0.8pt solid var(--lijn)}
+</style>
+</head>
+<body>
+
+<!-- ============ OMSLAG ============ -->
+<section class="omslag">
+  <div class="boven">TIO Business Management · jaar 1 · module Marketing</div>
+  <h1>Marketing<span>samenvatting</span></h1>
+  <p class="onder">Alleen wat je moet kennen voor het casetentamen: de stof van lesweek 1 t/m 11, alle modellen op één pagina en alle begrippen.</p>
+  <div class="inh">
+    <div><b>M</b>Alle modellen op één pagina</div>
+    <div><b>1</b>Wat is marketing?</div>
+    <div><b>2</b>Koopgedrag</div>
+    <div><b>3</b>Omgeving, SWOT en strategie</div>
+    <div><b>4</b>Segmentatie, targeting, positionering</div>
+    <div><b>5</b>Product</div>
+    <div><b>6</b>Prijs</div>
+    <div><b>7</b>Plaats</div>
+    <div><b>8</b>Promotie</div>
+    <div><b>9</b>Branding en customer experience</div>
+    <div><b>10</b>Marketingplan</div>
+    <div><b>A–Z</b>Alle begrippen</div>
+  </div>
+  <svg class="mix" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="10"><circle cx="70" cy="70" r="52"/><circle cx="130" cy="70" r="52"/><circle cx="70" cy="130" r="52"/><circle cx="130" cy="130" r="52"/></g>
+  </svg>
+  <div class="feiten">
+    <div><b>135 min</b><span>casetentamen, open vragen bij casussen</span></div>
+    <div><b>100 pt</b><span>55 punten = 5,5</span></div>
+    <div><b>LW01–11</b><span>lessen, praktijkopdracht en boek (Tuten, 2025)</span></div>
+    <div><b>Di 8 dec</b><span>geen woordenboek; rekenmachine mag (niet grafisch)</span></div>
+  </div>
+</section>
+
+<!-- ============ INHOUD ============ -->
+
+<!-- ============ MODELLEN ============ -->
+<section>
+  <div class="titel-pagina"><h2>Alle modellen op één pagina</h2><p>Kun je deze pagina uit je hoofd opschrijven, dan heb je de basis van het tentamen. Een <span class="ster">*</span> in dit boekje betekent: de uitleg staat niet op de dia's, maar komt uit het boek of algemene marketingkennis.</p></div>
+  <div class="modellen">
+    <div class="model"><span class="lw">LW01</span><h4>Marketing</h4><p>Waarde <b>creëren, communiceren en leveren</b>. Vertrekpunt: klantbehoeften. Kern: ruil.<br><b>Klantwaarde = voordelen − kosten</b> (functioneel, emotioneel, sociaal).</p></div>
+    <div class="model"><span class="lw">LW01</span><h4>5 marketingoriëntaties</h4><ol><li>Productie (efficiënt produceren)</li><li>Verkoop (afzet)</li><li>Marketing (klantbehoeften)</li><li>Maatschappelijk (welzijn)</li><li>Digitaal (data, personalisatie, platforms)</li></ol></div>
+    <div class="model"><span class="lw">LW01</span><h4>Marketingmix: 4P's → 7P's</h4><p><b>Product, Price, Place, Promotion</b><br>+ <b>People, Process, Presence</b> (vooral voor diensten)</p></div>
+    <div class="model"><span class="lw">LW02</span><h4>Aankoopbeslissingsproces</h4><ol><li>Behoefteherkenning</li><li>Informatie zoeken (ZMOT)</li><li>Evaluatie van alternatieven</li><li>Aankoopbeslissing</li><li>Gedrag na aankoop (dissonantie)</li></ol></div>
+    <div class="model"><span class="lw">LW02</span><h4>5 invloeden op koopgedrag</h4><ul><li>Psychologisch: motivatie, perceptie</li><li>Persoonlijk: leeftijd, inkomen, levensstijl</li><li>Sociaal: familie, referentiegroepen</li><li>Cultureel: waarden, normen</li><li>Situationeel: tijd, locatie, stemming</li></ul></div>
+    <div class="model"><span class="lw">LW03</span><h4>Marketingomgeving</h4><ul><li><b>Micro</b>: de organisatie zelf</li><li><b>Meso</b>: klanten, concurrenten, leveranciers</li><li><b>Macro</b>: PESTEL</li></ul><p>Micro = beheersbaar; macro = onbeheersbaar.</p></div>
+    <div class="model"><span class="lw">LW03</span><h4>PESTEL (macro)</h4><p><b>P</b>olitical · <b>E</b>conomic · <b>S</b>ocial · <b>T</b>echnological · <b>E</b>cological · <b>L</b>egal</p></div>
+    <div class="model"><span class="lw">LW03</span><h4>Five Forces van Porter (meso)</h4><ol><li>Rivaliteit bestaande concurrenten</li><li>Dreiging nieuwe toetreders</li><li>Dreiging substituten</li><li>Macht van afnemers</li><li>Macht van leveranciers</li></ol><p>→ hoe aantrekkelijk is de branche?</p></div>
+    <div class="model"><span class="lw">LW03</span><h4>SWOT + confrontatiematrix</h4><p>S, W = intern · O, T = extern<br><b>S×O</b> offensief · <b>S×T</b> defensief<br><b>W×O</b> groei/verbeteren · <b>W×T</b> terugtrekken</p></div>
+    <div class="model"><span class="lw">LW03</span><h4>Generieke strategieën (Porter)</h4><ul><li>Kostenleiderschap</li><li>Differentiatie</li><li>Focus (niche)</li></ul></div>
+    <div class="model"><span class="lw">LW03</span><h4>Ansoff-matrix (groei)</h4><p>Bestaand product + bestaande markt = <b>marktpenetratie</b><br>Nieuw product + bestaande markt = <b>productontwikkeling</b><br>Bestaand product + nieuwe markt = <b>marktontwikkeling</b><br>Nieuw + nieuw = <b>diversificatie</b></p></div>
+    <div class="model"><span class="lw">LW04</span><h4>STP</h4><p><b>Segmenteren</b>: demografisch, geografisch, psychografisch, gedragsmatig<br><b>Targeten</b>: undifferentiated, differentiated, concentrated, micro<br><b>Positioneren</b>: USP, positioneringskaart, -verklaring</p></div>
+    <div class="model"><span class="lw">LW05</span><h4>3 productniveaus</h4><ol><li><b>Kernproduct</b> (core): basisvoordeel</li><li><b>Werkelijk</b> (actual): fysieke kenmerken</li><li><b>Uitgebreid</b> (augmented): extra's, service</li></ol></div>
+    <div class="model"><span class="lw">LW05</span><h4>IHIP (diensten)</h4><p><b>I</b>ntangibility (immaterieel) · <b>H</b>eterogeneity (wisselend) · <b>I</b>nseparability (productie = consumptie) · <b>P</b>erishability (niet op te slaan)</p></div>
+    <div class="model"><span class="lw">LW05</span><h4>Productlevenscyclus (PLC)</h4><ol><li>Introductie: lage omzet, hoge kosten</li><li>Groei: omzet stijgt, meer concurrenten</li><li>Volwassenheid: stabiele omzet, hevige concurrentie</li><li>Neergang: omzet daalt</li></ol></div>
+    <div class="model"><span class="lw">LW05</span><h4>NPD in 6 stappen</h4><ol><li>Ideeëngeneratie</li><li>Ideeënselectie</li><li>Concept ontwikkelen + testen</li><li>Marketingstrategie + businessanalyse</li><li>Productontwikkeling + markttest</li><li>Commercialisering</li></ol></div>
+    <div class="model"><span class="lw">LW06</span><h4>Prijs</h4><p><b>Oriëntatie</b>: cost-, (customer) value-, competition-based<br><b>Strategie</b>: penetratie, afromen (skimming), concurrentiegericht<br><b>Doelstellingen</b>: winst, marktaandeel, overleven</p></div>
+    <div class="model"><span class="lw">LW07</span><h4>Distributie</h4><p><b>Direct</b>: producent → consument<br><b>Indirect</b>: via groothandel, agent, detaillist<br><b>Intensief</b> · <b>selectief</b> · <b>exclusief</b><br>Multichannel vs. omnichannel</p></div>
+    <div class="model"><span class="lw">LW08</span><h4>Communicatiemix (6)</h4><p>Reclame · PR · sales promotion · persoonlijke verkoop · direct marketing · digitale media<br><b>IMC</b>: één consistente boodschap; paid, owned, earned media</p></div>
+    <div class="model"><span class="lw">LW08</span><h4>AIDA</h4><p><b>A</b>ttention → <b>I</b>nterest → <b>D</b>esire → <b>A</b>ction</p></div>
+    <div class="model"><span class="lw">LW09</span><h4>CBBE-model (Keller)</h4><ol><li>Identiteit (wie ben je?)</li><li>Betekenis (wat ben je?)</li><li>Respons (wat vind ik ervan?)</li><li>Resonantie (welke band?)</li></ol></div>
+    <div class="model"><span class="lw">LW09</span><h4>CX meten</h4><p><b>NPS</b>: % promoters − % detractors<br><b>CSAT</b>: tevredenheid · <b>CES</b>: moeite<br><b>CLV</b>: waarde van een klant over de hele relatie</p></div>
+    <div class="model"><span class="lw">LW10</span><h4>SMART</h4><p><b>S</b>pecifiek · <b>M</b>eetbaar · <b>A</b>cceptabel · <b>R</b>ealistisch · <b>T</b>ijdgebonden</p></div>
+    <div class="model"><span class="lw">LW10</span><h4>Marketingplan (7 delen)</h4><ol><li>Samenvatting</li><li>Situatieanalyse</li><li>Doelstellingen (SMART)</li><li>Strategie (STP)</li><li>Marketingmix (7P's)</li><li>Budget en planning</li><li>Evaluatie en controle</li></ol></div>
+  </div>
+</section>
+
+<!-- ============ DEEL 1 ============ -->
+<section class="deel nieuw">
+  <div class="deel-kop"><span class="nr">1</span><h2>Wat is marketing?</h2><span class="lw">LW01 · H1</span></div>
+  <div class="kern"><strong>Marketing = waarde creëren, communiceren en leveren</strong>, met de behoeften van de klant als vertrekpunt. De kern is <strong>ruil</strong>: beide partijen wisselen iets van waarde uit.</div>
+  <div class="twee">
+    <div>
+      <ul>
+        <li><strong>Marketing ≠ verkoop</strong>: verkoop zet bestaande producten af; marketing begint bij klantbehoeften en is strategisch.</li>
+        <li><strong>Marketing ≠ reclame</strong>: reclame is maar één onderdeel van promotie.</li>
+        <li><strong>Behoefte</strong> (basaal tekort: honger) → <strong>wens</strong> (concrete invulling: pizza) → <strong>vraag</strong> (wens + koopkracht)<span class="ster">*</span>.</li>
+        <li><strong>Klantwaarde = voordelen − kosten</strong> (geld, tijd, moeite). Soorten waarde: <strong>functioneel</strong> (wat het doet), <strong>emotioneel</strong> (hoe het voelt), <strong>sociaal</strong> (wat het over jou zegt). Bijv. iPhone: bellen + gevoel + status.</li>
+        <li><strong>Waardepropositie</strong>: de belofte van waarde: welk probleem los je op en waarom bij jou? (Ryanair: goedkoop en simpel van A naar B.)</li>
+        <li><strong>CLV</strong> (customer lifetime value): wat een klant over de hele relatie oplevert<span class="ster">*</span>; daarom loont klantbehoud.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Vijf marketingoriëntaties</h4>
+      <table>
+        <tr><td>Productie</td><td class="wrap">efficiënt produceren; “het product verkoopt zichzelf”</td></tr>
+        <tr><td>Verkoop</td><td class="wrap">afzet: hard verkopen wat er al is</td></tr>
+        <tr><td>Marketing</td><td class="wrap">eerst klantbehoeften, dan het aanbod</td></tr>
+        <tr><td>Maatschappelijk</td><td class="wrap">klant én samenleving (welzijn)</td></tr>
+        <tr><td>Digitaal</td><td class="wrap">data, personalisatie en platforms</td></tr>
+      </table>
+      <h4>Digitalisering</h4>
+      <p><strong>Industry 4.0</strong> (digitalisering en automatisering), <strong>big data</strong>, <strong>AI</strong> (personalisatie, chatbots) en <strong>marketing convergence</strong> (online en offline komen samen).</p>
+    </div>
+  </div>
+  <div class="twee">
+    <div>
+      <h4>Rol van marketing in de organisatie</h4>
+      <ul>
+        <li><strong>Strategische functie</strong>: kiest mee welke klanten en markten.</li>
+        <li><strong>Koppeling met andere afdelingen</strong> (productontwikkeling, verkoop, financiën): brengt de stem van de klant naar binnen.</li>
+        <li><strong>Klantgerichtheid</strong> in de hele organisatie.</li>
+        <li><strong>Interne marketing</strong> (eigen medewerkers) en <strong>externe marketing</strong> (klanten)<span class="ster">*</span>; in <strong>profit én non-profit</strong>.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Marketingmix: 4P's → 7P's</h4>
+      <p><strong>Product, Price, Place, Promotion</strong> + <strong>People</strong> (medewerkers en klantcontact), <strong>Process</strong> (hoe de dienst verloopt), <strong>Presence</strong> (fysieke en digitale aanwezigheid)<span class="ster">*</span>. De extra P's zijn vooral voor <strong>diensten</strong>. De P's moeten <strong>samenhangen</strong>: premium product = hoge prijs, exclusieve distributie, luxe uitstraling.</p>
+    </div>
+  </div>
+  <div class="kader tentamen"><span class="label">Tentamen · “Noem twee rollen van marketing in het succes van …” en “hoe versterken marketing en productontwikkeling elkaar?”</span>
+    <p>Rollen: klantbehoeften ontdekken en vertalen naar een aanbod · waarde communiceren en een merk bouwen · relaties en mond-tot-mondreclame · positioneren (onderscheiden, niche) · klantfeedback doorgeven aan productontwikkeling. Koppel elke rol aan een casusfeit.</p>
+    <p><strong>Versterken</strong>: marketing haalt wensen en klachten op → productontwikkeling bouwt een nieuwe functie → marketing communiceert die → meer en tevredenere klanten → nieuwe feedback.</p>
+  </div>
+</section>
+
+<!-- ============ DEEL 2 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">2</span><h2>Koopgedrag en de customer journey</h2><span class="lw">LW02 · H2</span></div>
+  <div class="kern"><strong>Buyer behavior</strong> = hoe en waarom klanten kopen. Consumenten doorlopen vijf stappen en worden beïnvloed door vijf soorten factoren. Zakelijke kopers (B2B) kopen anders dan consumenten (B2C).</div>
+  <div class="stappen">
+    <span class="stap"><b>1</b> Behoefteherkenning</span><span class="pijl">→</span>
+    <span class="stap"><b>2</b> Informatie zoeken</span><span class="pijl">→</span>
+    <span class="stap"><b>3</b> Evaluatie van alternatieven</span><span class="pijl">→</span>
+    <span class="stap"><b>4</b> Aankoopbeslissing</span><span class="pijl">→</span>
+    <span class="stap"><b>5</b> Gedrag na aankoop</span>
+  </div>
+  <div class="twee">
+    <div>
+      <ol>
+        <li><strong>Behoefteherkenning</strong>: <strong>interne prikkel</strong> (honger, vermoeidheid) of <strong>externe prikkel</strong> (reclame, aanbeveling, trend).</li>
+        <li><strong>Informatie zoeken</strong>: <strong>passief</strong> (ontvankelijk) of <strong>actief</strong> (bewust googelen). <strong>ZMOT</strong> (Zero Moment of Truth) = online zoeken vóór de aankoop → zorg voor vindbaarheid en goede reviews. Vrienden en familie = meest betrouwbare bron.</li>
+        <li><strong>Evaluatie</strong> op prijs, kwaliteit, merk, reviews. <strong>Compensatorisch</strong>: een zwak punt kan worden goedgemaakt door een sterk punt<span class="ster">*</span>.</li>
+        <li><strong>Aankoopbeslissing</strong>: invloed van anderen; online of offline.</li>
+        <li><strong>Na aankoop</strong>: tevreden of niet, reviews, herhaalaankoop. <strong>Cognitieve dissonantie</strong> = twijfel na de aankoop<span class="ster">*</span>; verminderen met service, garantie, bevestiging.</li>
+      </ol>
+    </div>
+    <div>
+      <table>
+        <tr><th></th><th>B2C</th><th>B2B</th></tr>
+        <tr><td>Kopers</td><td class="wrap">veel, kleine aankopen</td><td class="wrap">weinig, grote volumes</td></tr>
+        <tr><td>Proces</td><td class="wrap">snel, vaak alleen</td><td class="wrap">lang, formeel, <strong>beslissingsunit (DMU)</strong></td></tr>
+        <tr><td>Relatie</td><td class="wrap">los</td><td class="wrap">langdurig, contracten</td></tr>
+        <tr><td>Keuze</td><td class="wrap">vaak emotioneel</td><td class="wrap">vooral rationeel</td></tr>
+        <tr><td>Info</td><td class="wrap">online reviews</td><td class="wrap">referenties, meerdere bronnen</td></tr>
+      </table>
+      <p><strong>5 invloeden</strong>: psychologisch (motivatie, perceptie, leren, attitudes), persoonlijk (leeftijd, inkomen, levensstijl), sociaal (familie, referentiegroepen), cultureel (waarden, normen), situationeel (tijd, locatie, stemming).</p>
+      <p><strong>Maslow</strong><span class="ster">*</span>: fysiologisch → veiligheid → sociaal → waardering (status, luxemerken) → zelfontplooiing. <strong>Touchpoints</strong> = alle contactmomenten; <strong>omnichannel</strong> = klanten wisselen tussen kanalen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 3 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">3</span><h2>Omgevingsanalyse, SWOT en strategie</h2><span class="lw">LW03 + LW10A · H5</span></div>
+  <div class="kern">Eerst de omgeving analyseren (macro met PESTEL, meso met Porter's Five Forces) en het bedrijf zelf (interne analyse). Dat levert de <strong>SWOT</strong>. Met de <strong>confrontatiematrix</strong> kies je een richting; <strong>Porter</strong> en <strong>Ansoff</strong> maken die concreet. <em>Dit onderwerp leverde op het proeftentamen bijna 30 van de 100 punten op.</em></div>
+  <div class="twee">
+    <div>
+      <table>
+        <tr><th>Niveau</th><th>Wat</th><th>Beheersbaar?</th></tr>
+        <tr><td>Micro</td><td class="wrap">de organisatie zelf → sterktes/zwaktes</td><td>ja</td></tr>
+        <tr><td>Meso</td><td class="wrap">klanten, concurrenten, leveranciers, stakeholders</td><td>deels</td></tr>
+        <tr><td>Macro</td><td class="wrap">PESTEL → kansen/bedreigingen</td><td>nee</td></tr>
+      </table>
+      <h4>Five Forces van Porter (meso)<span class="ster">*</span></h4>
+      <p>Bepaalt hoe <strong>aantrekkelijk een branche</strong> is: (1) rivaliteit tussen concurrenten, (2) dreiging nieuwe toetreders, (3) dreiging substituten, (4) macht van afnemers, (5) macht van leveranciers. Sterke krachten = minder aantrekkelijk.</p>
+      <p><strong>Directe concurrent</strong>: zelfde product (bioscoop vs. bioscoop). <strong>Indirecte</strong>: andere oplossing voor dezelfde behoefte (bioscoop vs. Netflix).</p>
+    </div>
+    <div>
+      <table>
+        <tr><th></th><th>PESTEL</th><th>Voorbeeldtrends</th></tr>
+        <tr><td>P</td><td class="wrap">Political</td><td class="wrap">subsidies, beleid duurzame mobiliteit</td></tr>
+        <tr><td>E</td><td class="wrap">Economic</td><td class="wrap">inflatie, koopkracht, energieprijzen</td></tr>
+        <tr><td>S</td><td class="wrap">Social</td><td class="wrap">gezondheid, minder vlees, vergrijzing, gemak</td></tr>
+        <tr><td>T</td><td class="wrap">Technological</td><td class="wrap">AI, apps, slimme apparaten</td></tr>
+        <tr><td>E</td><td class="wrap">Ecological</td><td class="wrap">klimaat, CO₂, energiezuinig</td></tr>
+        <tr><td>L</td><td class="wrap">Legal</td><td class="wrap">AVG (privacy), CO₂-regels, etiketten</td></tr>
+      </table>
+      <div class="kader tentamen"><span class="label">Tentamen · trend als kans</span>
+        <p><strong>Letter + naam</strong> → <strong>trend</strong> (ontwikkeling buiten het bedrijf) → <strong>waarom een kans voor dít bedrijf</strong> (1 zin, casusfeit). Vraag “welk model voor de aantrekkelijkheid van een branche?” → <strong>Five Forces van Porter</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="twee">
+    <div>
+      <h4>Interne analyse</h4>
+      <p>Wat kan de organisatie goed (<strong>sterktes</strong>: unieke competenties en middelen) en waarin is ze slecht (<strong>zwaktes</strong>)? Hulpmiddel: <strong>waardeketen van Porter</strong><span class="ster">*</span>: alle activiteiten langslopen (inkoop, productie, logistiek, marketing en verkoop, service, HRM, technologie).</p>
+      <p><strong>Vragen naast de SWOT</strong>: Wat zijn onze missie, visie en doelen? Hoe presteren we (omzet, winst, marktaandeel, bekendheid)? Hoe werkt onze huidige marketingmix? Welke middelen hebben we (budget, mensen, kennis)? Wat vinden klanten van ons?</p>
+    </div>
+    <div>
+      <h4>SWOT</h4>
+      <div class="swot">
+        <div class="kop"></div><div class="kop">Positief</div><div class="kop">Negatief</div>
+        <div class="rij">Intern</div><div><b>S · Strengths</b>wat het bedrijf zelf goed kan/heeft</div><div><b>W · Weaknesses</b>beperkingen van het bedrijf zelf</div>
+        <div class="rij">Extern</div><div><b>O · Opportunities</b>ontwikkelingen in de omgeving die helpen</div><div><b>T · Threats</b>ontwikkelingen in de omgeving die schaden</div>
+      </div>
+      <div class="kader valkuil"><span class="label">Valkuil</span><p>Een kans is <strong>geen actie</strong> (“meer reclame maken”), maar een <strong>ontwikkeling buiten het bedrijf</strong> (“vraag naar duurzame producten groeit”). “Te duur” = zwakte, “nieuwe concurrent” = bedreiging.</p></div>
+    </div>
+  </div>
+
+  <div class="twee">
+    <div class="blok">
+      <h4>Confrontatiematrix</h4>
+      <table>
+        <tr><td>S × O</td><td>Offensief</td><td class="wrap">sterktes benutten voor kansen</td></tr>
+        <tr><td>S × T</td><td>Defensief</td><td class="wrap">sterktes inzetten tegen bedreigingen</td></tr>
+        <tr><td>W × O</td><td>Groei / verbeteren</td><td class="wrap">zwaktes verbeteren om kansen te pakken</td></tr>
+        <tr><td>W × T</td><td>Terugtrekken</td><td class="wrap">vermijden; eventueel stoppen</td></tr>
+      </table>
+      <div class="kader tentamen"><span class="label">Tentamen · strategische aanbeveling (max. 3 zinnen)</span><p>Zin 1: <strong>wat</strong> je gaat doen. Zin 2: <strong>waarom</strong> (sterkte/zwakte + kans/bedreiging uit je SWOT). Zin 3: <strong>verwacht resultaat</strong>. Noem de strategie (offensief, defensief, …).</p></div>
+    </div>
+    <div class="blok">
+      <h4>Strategische keuzes</h4>
+      <ul>
+        <li><strong>Generieke strategieën (Porter)</strong>: <strong>kostenleiderschap</strong> (laagste kosten, lage prijs: Ryanair), <strong>differentiatie</strong> (uniek, klant betaalt meer: Starbucks, Apple), <strong>focus</strong> (niche).</li>
+        <li><strong>Concurrentiestrategie</strong>: aanvaller (valt marktleider aan), verdediger (marktleider verdedigt), nicher (kleine niche).</li>
+        <li><strong>Duurzaam concurrentievoordeel</strong>: lastig te kopiëren.</li>
+      </ul>
+      <table>
+        <tr><th>Ansoff</th><th>Bestaande producten</th><th>Nieuwe producten</th></tr>
+        <tr><td>Bestaande markt</td><td class="wrap"><strong>Marktpenetratie</strong>: meer verkopen aan huidige klanten</td><td class="wrap"><strong>Productontwikkeling</strong>: nieuw product, zelfde klanten</td></tr>
+        <tr><td>Nieuwe markt</td><td class="wrap"><strong>Marktontwikkeling</strong>: nieuw land of doelgroep</td><td class="wrap"><strong>Diversificatie</strong>: nieuw + nieuw (hoogste risico)</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 4 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">4</span><h2>Segmentatie, targeting en positionering</h2><span class="lw">LW04 · H3</span></div>
+  <div class="kern"><strong>S</strong>egmenteren (markt opdelen in groepen) → <strong>T</strong>argeten (kiezen welke groepen je bedient) → <strong>P</strong>ositioneren (welk beeld je in het hoofd van die klant wilt).</div>
+  <div class="twee">
+    <div>
+      <h4 style="margin-top:0">Segmentatie</h4>
+      <p>De markt opdelen in <strong>homogene groepen</strong>. Waarom? Efficiënter en effectiever: budget gaat naar mensen met echte interesse. Een goed segment is meetbaar, groot genoeg, bereikbaar en onderscheidend<span class="ster">*</span>. <strong>Multivariabel</strong> = criteria combineren. Digitale segmentatie = op basis van data.</p>
+      <table>
+        <tr><td>Demografisch</td><td class="wrap">leeftijd, geslacht, inkomen, opleiding</td></tr>
+        <tr><td>Geografisch</td><td class="wrap">land, regio, stad, klimaat</td></tr>
+        <tr><td>Psychografisch</td><td class="wrap">waarden, levensstijl, persoonlijkheid (moeilijk te meten)</td></tr>
+        <tr><td>Gedragsmatig</td><td class="wrap">koopfrequentie, merktrouw, gebruiksmoment</td></tr>
+      </table>
+      <h4>Targeting</h4>
+      <table>
+        <tr><td>Undifferentiated</td><td class="wrap">één aanbod voor de hele markt</td></tr>
+        <tr><td>Differentiated</td><td class="wrap">meerdere aanbiedingen voor meerdere segmenten</td></tr>
+        <tr><td>Concentrated</td><td class="wrap">één segment: past bij een starter met weinig budget; risico: afhankelijk</td></tr>
+        <tr><td>Micromarketing</td><td class="wrap">hyperpersonalisatie per individu</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Positionering</h4>
+      <ul>
+        <li><strong>Positionering</strong> = een onderscheidend beeld in de geest van de doelgroep (Volvo = veiligheid).</li>
+        <li><strong>USP</strong> = het unieke voordeel ten opzichte van concurrenten.</li>
+        <li>Positioneren op: productkenmerk, prijs-kwaliteit, emotioneel voordeel of gebruiker.</li>
+        <li><strong>Positioneringskaart</strong>: 2 assen (bijv. prijs × doelgroep) met merken erop; lege plekken = <strong>witte vlekken</strong> (kansen).</li>
+        <li><strong>Repositionering</strong> = positionering aanpassen aan een veranderde markt.</li>
+        <li>Positionering = de externe vertaling van de <strong>merkidentiteit</strong>.</li>
+      </ul>
+      <div class="kader tentamen"><span class="label">Formats om uit je hoofd te kennen</span>
+        <p><strong>Positioneringsverklaring</strong>: “Voor <em>[doelgroep]</em> is <em>[merk]</em> de <em>[categorie]</em> die <em>[voordeel]</em> biedt, omdat <em>[bewijs]</em>.”</p>
+        <p><strong>Waardepropositie in één zin</strong>: “Met <em>[merk]</em> kunnen <em>[doelgroep]</em> <em>[voordeel]</em>, zodat ze <em>[probleem]</em> niet meer hebben.”</p>
+        <p><strong>Doelsegment beschrijven</strong>: naam + minstens 2 criteria mét het soort criterium (“demografisch: 25–40 jaar”) + waarom het past (behoefte + casusfeit).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 5 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">5</span><h2>Product: producten en diensten</h2><span class="lw">LW05 · H6</span></div>
+  <div class="twee">
+    <div>
+      <h4 style="margin-top:0">Drie productniveaus</h4>
+      <ol>
+        <li><strong>Kernproduct</strong> (core): het <strong>basisvoordeel</strong>: wat koopt de klant eigenlijk?</li>
+        <li><strong>Werkelijk product</strong> (actual, “tastbaar”): de <strong>fysieke kenmerken</strong>: design, functies, kwaliteit, merk, verpakking.</li>
+        <li><strong>Uitgebreid product</strong> (augmented): <strong>extra's en service</strong>: garantie, installatie, bezorging, klantenservice.</li>
+      </ol>
+      <p>Hotelkamer: goede nachtrust → kamer met bed en douche → ontbijt, wifi, roomservice. Op niveau 3 onderscheid je je het makkelijkst.</p>
+      <h4>IHIP: vier kenmerken van diensten</h4>
+      <table>
+        <tr><td>Intangibility</td><td class="wrap">immaterieel → tastbaar maken (nette praktijk, reviews)</td></tr>
+        <tr><td>Heterogeneity</td><td class="wrap">wisselt per levering → standaardiseren, trainen</td></tr>
+        <tr><td>Inseparability</td><td class="wrap">productie = consumptie → medewerker is het product</td></tr>
+        <tr><td>Perishability</td><td class="wrap">niet op te slaan → vraag sturen met prijzen (hotel)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Productlevenscyclus (PLC)</h4>
+      <div class="figuur">
+        <svg viewBox="0 0 290 120" role="img" aria-label="Productlevenscyclus">
+          <g font-family="'Source Sans 3', Carlito, sans-serif" font-size="8.5" fill="#1b2230">
+            <line x1="20" y1="98" x2="284" y2="98" stroke="#1b2230"/><line x1="20" y1="98" x2="20" y2="6" stroke="#1b2230"/>
+            <g stroke="#9aa3b2" stroke-dasharray="3 3"><line x1="76" y1="10" x2="76" y2="98"/><line x1="146" y1="10" x2="146" y2="98"/><line x1="228" y1="10" x2="228" y2="98"/></g>
+            <path d="M22,95 C52,94 66,86 84,72 C106,52 124,26 156,18 C186,12 210,14 230,28 C248,42 262,62 282,80" fill="none" stroke="#0d6870" stroke-width="2.4"/>
+            <text x="48" y="112" text-anchor="middle">Introductie</text><text x="111" y="112" text-anchor="middle">Groei</text><text x="187" y="112" text-anchor="middle">Volwassenheid</text><text x="256" y="112" text-anchor="middle">Neergang</text>
+          </g>
+        </svg>
+      </div>
+      <table>
+        <tr><td>Introductie</td><td class="wrap">lage omzet, hoge kosten → bekendheid opbouwen<span class="ster">*</span></td></tr>
+        <tr><td>Groei</td><td class="wrap">stijgende omzet, meer concurrenten → marktaandeel, distributie uitbreiden<span class="ster">*</span></td></tr>
+        <tr><td>Volwassenheid</td><td class="wrap">stabiele omzet, hevige concurrentie → onderscheiden, vernieuwen<span class="ster">*</span></td></tr>
+        <tr><td>Neergang</td><td class="wrap">dalende omzet, veroudert → afbouwen of vernieuwen<span class="ster">*</span></td></tr>
+      </table>
+      <div class="kader tentamen"><span class="label">Tentamen · PLC-fase bepalen</span><p>Fase noemen + <strong>2 bewijzen uit de casus</strong> (omzet stijgt of stabiel? meer concurrenten? hoe lang op de markt?) + bij een andere fase zeggen welk kenmerk <strong>niet</strong> klopt.</p></div>
+    </div>
+  </div>
+  <div class="twee">
+    <div>
+      <h4>Nieuwe productontwikkeling (NPD)</h4>
+      <p>(1) ideeëngeneratie → (2) ideeënselectie → (3) concept ontwikkelen en testen → (4) marketingstrategie en businessanalyse → (5) productontwikkeling en <strong>markttest</strong> (testen in een beperkte markt) → (6) <strong>commercialisering</strong> (lancering, de duurste stap). Producten mislukken door te weinig marktonderzoek, slechte timing of te weinig onderscheid.</p>
+    </div>
+    <div>
+      <h4>Assortiment, verpakking, kwaliteit</h4>
+      <p><strong>Breedte</strong> = aantal productlijnen · <strong>diepte</strong> = varianten per lijn · <strong>lengte</strong> = totaal aantal producten · <strong>consistentie</strong> = samenhang. <strong>Verpakking</strong>: bescherming, communicatie, beleving. <strong>Labeling</strong>: informatie, wetgeving. <strong>Kwaliteit</strong>: functioneel vs. waargenomen; TQM en ISO.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 6 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">6</span><h2>Prijs</h2><span class="lw">LW06 · H7</span></div>
+  <div class="twee">
+    <div>
+      <ul>
+        <li><strong>Interne factoren</strong>: kosten, doelstellingen, rest van de marketingmix. <strong>Externe</strong>: vraag, concurrentie, wetgeving.</li>
+        <li><strong>Prijs = kwaliteitssignaal</strong>: te goedkoop kan een merk schaden.</li>
+        <li><strong>Prijsdoelstellingen</strong>: <strong>winst</strong> (marge), <strong>marktaandeel</strong> (groeien, vaak lagere prijs), <strong>overleven</strong> (kosten dekken). Ook: <strong>kwaliteit/imago</strong> (hoge prijs bevestigt premium)<span class="ster">*</span>.</li>
+      </ul>
+      <table>
+        <tr><th>Prijsoriëntatie</th><th>Gebaseerd op</th></tr>
+        <tr><td>Cost-based</td><td class="wrap">kosten + opslag. Simpel, maar negeert wat de klant wil betalen</td></tr>
+        <tr><td>Value-based</td><td class="wrap">waarde voor de klant. Past bij unieke producten en sterke merken</td></tr>
+        <tr><td>Competition-based</td><td class="wrap">prijzen van concurrenten. Bij vergelijkbare producten</td></tr>
+      </table>
+      <p><strong>Penetratie</strong>: lage introductieprijs voor snel marktaandeel<span class="ster">*</span>. <strong>Afromen (skimming)</strong>: hoge introductieprijs, later lager; past bij nieuw luxeproduct<span class="ster">*</span>.</p>
+    </div>
+    <div>
+      <div class="kader tentamen" style="margin-top:0"><span class="label">Formules (rekenmachine mag)</span>
+        <p><strong>Prijselasticiteit</strong><span class="ster">*</span> = % verandering vraag ÷ % verandering prijs. Prijs +10%, vraag −15% → −1,5 → <strong>elastisch</strong> (&gt; 1: veel alternatieven). Kleiner dan 1 = <strong>inelastisch</strong> (noodzakelijk, bijv. medicijnen).</p>
+        <p><strong>Break-even</strong><span class="ster">*</span> = vaste kosten ÷ (prijs − variabele kosten per stuk). €20.000 ÷ (€25 − €15) = 2.000 stuks.</p>
+      </div>
+      <h4>Prijstactieken</h4>
+      <ul>
+        <li><strong>Kortingen</strong>: kwantum, seizoen, loyaliteit. <strong>Bundelprijs</strong>: samen goedkoper.</li>
+        <li><strong>Freemium</strong>: basis gratis, premium betaald. <strong>Psychologisch</strong>: €9,99 voelt als €9.</li>
+        <li><strong>Prijsdiscriminatie</strong>: andere prijs per segment (studententarief). <strong>Prijsgarantie</strong>.</li>
+        <li><strong>Dynamisch</strong>: prijs varieert op vraag, tijd, locatie (vliegtickets, Uber). Voordeel: meer omzet, betere capaciteitsbenutting; nadeel: boze klanten. <strong>Yield management</strong>: prijs en capaciteit afstemmen op de vraag.</li>
+        <li><strong>Digitale economie</strong>: transparant (vergelijkingssites), gepersonaliseerd, abonnementen, pay-per-use.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 7 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">7</span><h2>Plaats: distributie</h2><span class="lw">LW07 · H8</span></div>
+  <div class="twee">
+    <div>
+      <ul>
+        <li><strong>Distributiekanaal</strong> = de weg van producent naar consument.</li>
+        <li><strong>Direct</strong>: producent → consument (eigen winkel, webshop, app). <strong>Indirect</strong>: via tussenpersonen: <strong>groothandel</strong>, <strong>agent</strong> (verkoopt namens de producent zonder eigenaar te worden<span class="ster">*</span>), <strong>detailhandel</strong> (winkel).</li>
+        <li><strong>Digitaal</strong>: webshop, app, marktplaatsen (Bol.com, Amazon). <strong>D2C</strong>: producent verkoopt zelf direct (meer marge, eigen klantdata). <strong>Social commerce</strong>: kopen via sociale media.</li>
+      </ul>
+      <table>
+        <tr><td>Intensief</td><td class="wrap">maximale beschikbaarheid (Red Bull, snoep)</td></tr>
+        <tr><td>Selectief</td><td class="wrap">geselecteerde verkooppunten (merkkleding, keukenapparatuur)</td></tr>
+        <tr><td>Exclusief</td><td class="wrap">beperkte, exclusieve punten (Chanel, Hermès): past bij luxe imago</td></tr>
+      </table>
+      <div class="kader tentamen"><span class="label">Tentamen · doel van distributie</span><p>Het product <strong>op de juiste plaats, het juiste moment en in de juiste hoeveelheid</strong> beschikbaar maken voor de doelgroep, <strong>passend bij de positionering</strong><span class="ster">*</span>. Belangrijk: zonder beschikbaarheid geen verkoop, het kanaal bepaalt beleving en imago, gemak = klantwaarde.</p></div>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Distributiestructuur tekenen</h4>
+      <div class="figuur">
+        <svg viewBox="0 0 330 150" role="img" aria-label="Voorbeeld distributiestructuur">
+          <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d6870"/></marker></defs>
+          <g font-family="'Source Sans 3', Carlito, sans-serif" font-size="8.6" fill="#1b2230">
+            <rect x="2" y="56" width="62" height="32" rx="4" fill="#0d6870"/><text x="33" y="75" text-anchor="middle" fill="#fff" font-weight="700">Producent</text>
+            <rect x="94" y="6" width="96" height="26" rx="4" fill="#fff" stroke="#0d6870"/><text x="142" y="22" text-anchor="middle">Eigen webshop</text>
+            <rect x="94" y="59" width="70" height="26" rx="4" fill="#fff" stroke="#0d6870"/><text x="129" y="75" text-anchor="middle">Groothandel</text>
+            <rect x="176" y="59" width="62" height="26" rx="4" fill="#fff" stroke="#0d6870"/><text x="207" y="75" text-anchor="middle">Detaillist</text>
+            <rect x="94" y="112" width="96" height="26" rx="4" fill="#fff" stroke="#0d6870"/><text x="142" y="128" text-anchor="middle">Agent</text>
+            <rect x="262" y="16" width="66" height="40" rx="4" fill="#e4f1f1" stroke="#0d6870"/><text x="295" y="34" text-anchor="middle" font-weight="700">Consument</text><text x="295" y="46" text-anchor="middle" font-size="7.5">B2C</text>
+            <rect x="262" y="98" width="66" height="40" rx="4" fill="#e4f1f1" stroke="#0d6870"/><text x="295" y="116" text-anchor="middle" font-weight="700">Bedrijf</text><text x="295" y="128" text-anchor="middle" font-size="7.5">B2B</text>
+            <g stroke="#0d6870" stroke-width="1.3" fill="none" marker-end="url(#pa)">
+              <path d="M64,64 L92,22"/><path d="M190,19 L260,32"/>
+              <path d="M64,72 L92,72"/><path d="M164,72 L174,72"/><path d="M238,68 L260,48"/>
+              <path d="M64,80 L92,122"/><path d="M190,125 L260,119"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="klein">Producent links, klantsegmenten rechts, elke schakel in een vak, pijlen per kanaal, “direct/indirect” erbij. Vraagt de opdracht 2 kanalen en 2 segmenten: laat die duidelijk zien.</p>
+      <ul>
+        <li><strong>Supply chain</strong>: van grondstof tot consument. <strong>Logistiek</strong>: transport, opslag, voorraad. <strong>Just-in-time</strong>: precies op tijd, minimale voorraad<span class="ster">*</span> (risico: tekorten bij verstoring); hoort bij een lean supply chain.</li>
+        <li><strong>Multichannel</strong>: kanalen naast elkaar, los. <strong>Omnichannel</strong>: naadloos geïntegreerd, klantervaring centraal; uitdaging: systemen en data koppelen. <strong>Click &amp; collect</strong>: online kopen, in de winkel ophalen.</li>
+        <li><strong>Shopper marketing</strong>: koopbeslissing beïnvloeden op het verkooppunt (displays, winkelindeling, apps, beacons). <strong>Category management</strong>: productgroep als eenheid beheren<span class="ster">*</span>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 8 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">8</span><h2>Promotie: communicatiemix en IMC</h2><span class="lw">LW08 · H9</span></div>
+  <div class="twee">
+    <div>
+      <table>
+        <tr><th>Communicatiemix</th><th>Voorbeeld</th></tr>
+        <tr><td>Reclame</td><td class="wrap">betaald, groot publiek: tv, posters, online ads</td></tr>
+        <tr><td>Public relations</td><td class="wrap">persbericht, sponsoring, evenementen; reputatie. Crisis-PR: snel en open reageren</td></tr>
+        <tr><td>Sales promotion</td><td class="wrap">tijdelijke actie<span class="ster">*</span>: korting, gratis proefrit</td></tr>
+        <tr><td>Persoonlijke verkoop</td><td class="wrap">één-op-één<span class="ster">*</span>: adviseur, accountmanager</td></tr>
+        <tr><td>Direct marketing</td><td class="wrap">persoonlijk en direct<span class="ster">*</span>: e-mail aan klantenbestand</td></tr>
+        <tr><td>Digitale media</td><td class="wrap">social, influencers, SEO/SEA</td></tr>
+      </table>
+      <ul>
+        <li><strong>IMC</strong> (Integrated Marketing Communications): één consistente boodschap via alle kanalen, gekoppeld aan de customer journey.</li>
+        <li><strong>Paid</strong> (betaald: ads) · <strong>owned</strong> (eigen: website, app) · <strong>earned</strong> media (verdiend: pers, reviews, delen)<span class="ster">*</span>. Earned = meest geloofwaardig.</li>
+        <li><strong>AIDA</strong>: Attention (social ads, influencers) → Interest (website, video) → Desire (reviews, demo) → Action (actie, makkelijk kopen).</li>
+        <li><strong>Reclameplanning</strong>: doelgroep, boodschap, medium, budget.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Digitaal</th><th>Betekenis</th></tr>
+        <tr><td>SEO</td><td class="wrap">website optimaliseren voor organische (gratis) zoekresultaten</td></tr>
+        <tr><td>SEA</td><td class="wrap">betaalde advertenties in zoekmachines</td></tr>
+        <tr><td>GEO</td><td class="wrap">gevonden worden in antwoorden van AI-assistenten</td></tr>
+        <tr><td>Retargeting</td><td class="wrap">advertenties voor eerdere websitebezoekers</td></tr>
+        <tr><td>E-mail</td><td class="wrap">persoonlijk, goedkoop, meetbaar; toestemming nodig</td></tr>
+        <tr><td>Influencers</td><td class="wrap"><strong>micro</strong>: klein, betrokken, geloofwaardig, goedkoop · <strong>macro</strong>: groot bereik, duur</td></tr>
+        <tr><td>UGC</td><td class="wrap">content die klanten zelf maken: geloofwaardig en gratis</td></tr>
+        <tr><td>Content marketing</td><td class="wrap">waardevolle content (blogs, video) om doelgroep aan te trekken</td></tr>
+        <tr><td>Inbound</td><td class="wrap">klanten naar je toe trekken met content (outbound = zelf benaderen)</td></tr>
+      </table>
+      <div class="kader tentamen"><span class="label">Tentamen · communicatiemix ontwerpen</span><p>(1) doelgroep kort · (2) <strong>slogan</strong> op basis van de USP · (3) <strong>kanaal 1 en 2</strong>: element van de mix + concreet voorbeeld (platform, actie) + waarom het bij de doelgroep past · (4) laat zien dat het <strong>IMC</strong> is: zelfde boodschap overal, eventueel per AIDA-fase.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEEL 9 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">9</span><h2>Branding en customer experience</h2><span class="lw">LW09 · H11</span></div>
+  <div class="twee">
+    <div>
+      <ul>
+        <li><strong>Merk</strong>: naam, symbool, ontwerp of combinatie.</li>
+        <li><strong>Merkidentiteit</strong> = wat het merk wil uitstralen; <strong>merkimago</strong> = hoe klanten het zien<span class="ster">*</span>.</li>
+        <li><strong>Merkpersoonlijkheid</strong>: menselijke eigenschappen (IKEA: praktisch, nuchter). <strong>Merkwaarden</strong>: kernwaarden. <strong>Merkbelofte</strong>: wat het merk belooft.</li>
+        <li><strong>Brand equity</strong> = de waarde van een merk.</li>
+        <li><strong>Merkarchitectuur</strong>: <strong>branded house</strong> (één naam voor alles) vs. <strong>house of brands</strong> (losse merken, Unilever: Dove, Axe). <strong>Merkextensie</strong>: bestaand merk in nieuwe categorie (risico: verwatering). <strong>Co-branding</strong>: twee merken samen. <strong>Private label</strong>: huismerk van de retailer.</li>
+      </ul>
+      <div class="kader tentamen"><span class="label">Tentamen · sterke punten van een merknaam<span class="ster">*</span></span><p>Makkelijk te onthouden en uit te spreken · zegt iets over wat het product doet · onderscheidend · positieve associaties · internationaal bruikbaar · uitbreidbaar (merkextensie) · past bij doelgroep en positionering. Kijk naar de <strong>naam</strong>, niet naar het bedrijf.</p></div>
+    </div>
+    <div>
+      <h4 style="margin-top:0">CBBE-model van Keller (van onder naar boven)</h4>
+      <table>
+        <tr><td>4 Resonantie</td><td class="wrap">welke band? → merktrouw, merkadvocacy (actief aanbevelen)</td></tr>
+        <tr><td>3 Respons</td><td class="wrap">wat vind ik ervan? → oordelen en gevoelens</td></tr>
+        <tr><td>2 Betekenis</td><td class="wrap">wat ben je? → associaties: prestaties en imago</td></tr>
+        <tr><td>1 Identiteit</td><td class="wrap">wie ben je? → merkbekendheid</td></tr>
+      </table>
+      <h4>Customer experience (CX)</h4>
+      <ul>
+        <li><strong>CX</strong> = de totale beleving over alle touchpoints; <strong>klanttevredenheid</strong> = een momentopname. Functionele CX (werkt, snel) en emotionele CX (gevoel). CX is een concurrentievoordeel.</li>
+        <li><strong>Loyaliteit</strong>: attitudinaal (gevoel) en gedragsmatig (herhaalaankoop). <strong>CLV</strong> &gt; omzet per transactie.</li>
+        <li><strong>NPS</strong>: “zou je ons aanbevelen?” (0–10). Promoters 9–10, passives 7–8, detractors 0–6. <strong>NPS = % promoters − % detractors</strong><span class="ster">*</span>: 60% − 20% = 40.</li>
+        <li><strong>CSAT</strong> = tevredenheid, <strong>CES</strong> = moeite<span class="ster">*</span>.</li>
+        <li><strong>Touchpoint mapping</strong> (contactmomenten in kaart), <strong>service design</strong>, <strong>service blueprint</strong> (processen ook achter de schermen), <strong>moments of truth</strong> (cruciale momenten).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kader tentamen"><span class="label">Tentamen · experience marketing (beleving)<span class="ster">*</span></span><p>De winkel biedt een <strong>beleving</strong> die je online niet krijgt: zelf proberen met alle zintuigen, demonstraties, workshops, sfeer, persoonlijk advies. Doel: emotionele band, onderscheid van webshops, betere CX. Toepassen: demohoek, proeverij, workshop, brand store, AR. Samenwerken met partners die dezelfde doelgroep raken (co-branding).</p></div>
+</section>
+
+<!-- ============ DEEL 10 ============ -->
+<section class="deel">
+  <div class="deel-kop"><span class="nr">10</span><h2>Marketingstrategie en marketingplan</h2><span class="lw">LW10 + LW11 · H5, H12</span></div>
+  <div class="stappen">
+    <span class="stap"><b>Analyse</b> SWOT · PESTEL · Five Forces · klanten</span><span class="pijl">→</span>
+    <span class="stap"><b>Strategie</b> Porter · Ansoff · STP</span><span class="pijl">→</span>
+    <span class="stap"><b>Doelen</b> SMART</span><span class="pijl">→</span>
+    <span class="stap"><b>Mix</b> 7P's</span><span class="pijl">→</span>
+    <span class="stap"><b>Controle</b> KPI's · ROI</span>
+  </div>
+  <div class="twee">
+    <div>
+      <ul>
+        <li><strong>SMART</strong>: Specifiek, Meetbaar, Acceptabel, Realistisch, Tijdgebonden. Voorbeeld: “GreenRide heeft op 31 december 2027 minimaal 4.000 actieve maandelijkse gebruikers in Nijmegen.”</li>
+        <li><strong>Doelstelling</strong> = wat je wilt bereiken (omzet, marktaandeel, bekendheid, tevredenheid); <strong>KPI</strong> = het getal waarmee je de voortgang meet.</li>
+        <li><strong>ROI / ROMI</strong><span class="ster">*</span> = (opbrengst − kosten) ÷ kosten × 100%. €5.000 kosten, €15.000 opbrengst → 200%.</li>
+        <li><strong>Marketingcontrole</strong>: jaarplan, winstgevendheid, efficiëntie, strategisch. <strong>Marketingaudit</strong>: grondige doorlichting. Dashboards. <strong>Agile marketing</strong>: snel bijsturen op data.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Marketingplan in 7 onderdelen</h4>
+      <ol>
+        <li><strong>Samenvatting</strong> (schrijf je als laatste)</li>
+        <li><strong>Situatieanalyse</strong> (SWOT, PESTEL, concurrentie)</li>
+        <li><strong>Doelstellingen</strong> (SMART)</li>
+        <li><strong>Strategie</strong> (STP, generieke strategie)</li>
+        <li><strong>Marketingmix</strong> (7P's)</li>
+        <li><strong>Budget en planning</strong></li>
+        <li><strong>Evaluatie en controle</strong> (KPI's, bijsturen)</li>
+      </ol>
+      <p>Alles moet een <strong>rode draad</strong> hebben (consistent). Budgetmethoden<span class="ster">*</span>: % van de omzet, wat de concurrent doet, wat je kunt betalen, doelstelling-taakmethode.</p>
+    </div>
+  </div>
+  <div class="kader tentamen"><span class="label">Praktijkopdracht GreenRide (ook tentamenstof)</span>
+    <p>Elektrische deelfietsen in een studentenstad. <strong>Positionering</strong>: “de makkelijke, duurzame en betaalbare manier om je snel door de stad te verplaatsen”. <strong>Segmenten</strong>: studenten, jonge werkenden, duurzaamheidsbewusten, incidentele gebruikers. <strong>Prijs</strong>: pay-as-you-go + abonnementen, waarde voor de klant. <strong>Plaats</strong>: station, hogescholen, studentencomplexen, centrum. <strong>Promotie</strong>: digitaal, lokale partners, referral (“nodig een vriend uit, krijg €5”), slogan “Pak een GreenRide. Stap op. En ga.” <strong>KPI's</strong>: bekendheid, downloads, actieve gebruikers, ROI, % via aanbevelingen.</p>
+  </div>
+  <div class="kader tentamen" style="margin-top:12pt"><span class="label">Morgen op het tentamen: zo scoor je punten</span>
+    <ol style="margin-bottom:0">
+      <li><strong>Noem het model of begrip bij naam</strong> (“volgens de Ansoff-matrix is dit productontwikkeling”).</li>
+      <li><strong>Koppel aan de casus</strong> met een concreet feit uit de tekst (cijfer, concurrent, doelgroep, prijs).</li>
+      <li><strong>Geef precies het gevraagde aantal</strong>: wat je extra geeft, telt niet mee. Let op de vorm (“in één zin”, “max. 3 zinnen”).</li>
+      <li><strong>Intern of extern?</strong> Sterktes/zwaktes = het bedrijf zelf; kansen/bedreigingen = de omgeving.</li>
+      <li><strong>Noem</strong> = alleen de naam · <strong>leg uit / beschrijf</strong> = begrip + uitleg + casus · <strong>onderbouw</strong> = waarom, met een feit · <strong>teken</strong> = schema met labels.</li>
+    </ol>
+  </div>
+
+</section>
+
+<!-- ============ BEGRIPPEN ============ -->
+<section class="deel nieuw">
+  <div class="titel-pagina"><h2>Alle begrippen van A tot Z</h2><p>Dek de uitleg af en leg elk begrip hardop uit. <span class="ster">*</span> = uitleg niet van de dia's (boek of algemene marketingkennis).</p></div>
+  <div class="begrippen">
+    <div class="letter">A</div>
+    <p><b>Aankoopbeslissingsproces</b>: behoefteherkenning → informatie zoeken → evaluatie → aankoopbeslissing → gedrag na aankoop.</p>
+    <p><b>Aanbod</b>: product, dienst of ervaring.</p>
+    <p><b>Afromen (skimming)</b>: hoge introductieprijs, later lager.<span class="ster">*</span></p>
+    <p><b>Agent</b>: tussenpersoon die namens de producent verkoopt zonder eigenaar te worden.<span class="ster">*</span></p>
+    <p><b>Agile marketing</b>: snel bijsturen op basis van data.</p>
+    <p><b>AIDA</b>: Attention, Interest, Desire, Action.</p>
+    <p><b>Ansoff-matrix</b>: marktpenetratie, productontwikkeling, marktontwikkeling, diversificatie.</p>
+    <p><b>Assortiment breedte / diepte / lengte</b>: aantal productlijnen / varianten per lijn / totaal aantal producten.</p>
+    <p><b>Attitude</b>: houding of overtuiging over een product of merk.<span class="ster">*</span></p>
+    <p><b>AVG</b>: privacywet; valt onder L van PESTEL.</p>
+    <div class="letter">B</div>
+    <p><b>B2B / B2C / C2C</b>: zakelijk (formeel, rationeel) / consument (snel, emotioneel) / consumenten onderling.</p>
+    <p><b>Behoefte, wens, vraag</b>: tekort / concrete invulling / wens met koopkracht.<span class="ster">*</span></p>
+    <p><b>Beheersbare factoren</b>: micro (wel te sturen) vs. macro (niet).</p>
+    <p><b>Beslissingsunit (DMU)</b>: groep die meebeslist over een zakelijke aankoop.<span class="ster">*</span></p>
+    <p><b>Brand equity</b>: de waarde van een merk.</p>
+    <p><b>Branded house / house of brands</b>: één merknaam voor alles / veel losse merken.</p>
+    <p><b>Break-even</b>: vaste kosten ÷ (prijs − variabele kosten per stuk).<span class="ster">*</span></p>
+    <p><b>Bundelprijs</b>: producten samen voor een lagere prijs.</p>
+    <p><b>Buyer behavior</b>: hoe en waarom klanten kopen.</p>
+    <div class="letter">C</div>
+    <p><b>Category management</b>: productgroep als eenheid beheren.<span class="ster">*</span></p>
+    <p><b>CBBE-model</b>: identiteit, betekenis, respons, resonantie (Keller).</p>
+    <p><b>CES / CSAT</b>: Customer Effort Score / Customer Satisfaction Score.<span class="ster">*</span></p>
+    <p><b>Click &amp; collect</b>: online bestellen, ophalen in de winkel.</p>
+    <p><b>CLV</b>: waarde van een klant over de hele relatie.<span class="ster">*</span></p>
+    <p><b>Co-branding</b>: samenwerking tussen twee merken.</p>
+    <p><b>Cognitieve dissonantie</b>: twijfel na de aankoop.<span class="ster">*</span></p>
+    <p><b>Commercialisering</b>: lancering; duurste NPD-stap.</p>
+    <p><b>Communicatiemix</b>: reclame, PR, sales promotion, persoonlijke verkoop, direct marketing, digitale media.</p>
+    <p><b>Compensatorisch kiezen</b>: zwak punt goedmaken met sterk punt.<span class="ster">*</span></p>
+    <p><b>Competition-based pricing</b>: prijs op basis van concurrenten.</p>
+    <p><b>Concentrated targeting</b>: focus op één segment.</p>
+    <p><b>Concurrentiestrategie</b>: aanvaller, verdediger, nicher.</p>
+    <p><b>Confrontatiematrix</b>: SO offensief, ST defensief, WO groei/verbeteren, WT terugtrekken.</p>
+    <p><b>Consistentie</b>: samenhang tussen productlijnen.</p>
+    <p><b>Content marketing</b>: waardevolle content om een doelgroep aan te trekken.</p>
+    <p><b>Cost-based pricing</b>: prijs op basis van kosten.</p>
+    <p><b>Crisis-PR</b>: omgaan met negatieve publiciteit.</p>
+    <p><b>Customer experience (CX)</b>: totale beleving over alle touchpoints.</p>
+    <div class="letter">D</div>
+    <p><b>D2C</b>: producent verkoopt direct aan consument.</p>
+    <p><b>Demografisch / geografisch / psychografisch / gedragsmatig</b>: leeftijd, inkomen / land, stad / waarden, levensstijl / koopfrequentie, merktrouw.</p>
+    <p><b>Detailhandel</b>: winkel die aan consumenten verkoopt.<span class="ster">*</span></p>
+    <p><b>Dienst</b>: immaterieel aanbod met IHIP-kenmerken.</p>
+    <p><b>Differentiatie</b>: uniek zijn, klant betaalt meer.</p>
+    <p><b>Differentiated targeting</b>: meerdere aanbiedingen voor meerdere segmenten.</p>
+    <p><b>Direct / indirect kanaal</b>: producent → consument / via tussenpersonen.</p>
+    <p><b>Direct marketing</b>: klanten direct en persoonlijk benaderen.<span class="ster">*</span></p>
+    <p><b>Display advertising</b>: online banners.</p>
+    <p><b>Distributiekanaal</b>: weg van producent naar consument.</p>
+    <p><b>Diversificatie</b>: nieuw product in nieuwe markt.</p>
+    <p><b>Doelgroep</b>: segment(en) waarop je je richt.</p>
+    <p><b>Dynamische prijs</b>: varieert op vraag, tijd, locatie, klant.</p>
+    <div class="letter">E</div>
+    <p><b>E-commerce</b>: online verkopen (B2C, B2B, C2C).</p>
+    <p><b>Earned / owned / paid media</b>: verdiend / eigen / betaald.<span class="ster">*</span></p>
+    <p><b>Elastisch / inelastisch</b>: vraag reageert sterk / weinig op prijs.</p>
+    <p><b>Exclusieve distributie</b>: beperkte, exclusieve verkooppunten.</p>
+    <p><b>Experience marketing</b>: klant een beleving bieden.<span class="ster">*</span></p>
+    <p><b>Externe / interne prikkel</b>: reclame, aanbeveling / honger, verlangen.</p>
+    <div class="letter">F – G</div>
+    <p><b>Five Forces</b>: rivaliteit, toetreders, substituten, macht afnemers, macht leveranciers.<span class="ster">*</span></p>
+    <p><b>Focus</b>: generieke strategie gericht op een niche.</p>
+    <p><b>Freemium</b>: basis gratis, premium betaald.</p>
+    <p><b>Functionele / emotionele / sociale waarde</b>: wat het doet / voelt / over jou zegt.</p>
+    <p><b>GEO</b>: zichtbaar zijn in antwoorden van AI-assistenten.</p>
+    <p><b>Generieke strategieën</b>: kostenleiderschap, differentiatie, focus.</p>
+    <p><b>Groothandel</b>: koopt in bij producenten, verkoopt aan winkels.</p>
+    <div class="letter">I – J</div>
+    <p><b>IHIP</b>: Intangibility, Heterogeneity, Inseparability, Perishability.</p>
+    <p><b>IMC</b>: consistente boodschap via alle kanalen.</p>
+    <p><b>Impulsaankoop</b>: ongeplande aankoop.<span class="ster">*</span></p>
+    <p><b>Inbound / outbound</b>: klanten aantrekken met content / zelf benaderen.</p>
+    <p><b>Industry 4.0</b>: digitalisering en automatisering.</p>
+    <p><b>Influencer marketing</b>: micro (betrokken, goedkoop) vs. macro (groot bereik).</p>
+    <p><b>Intensieve distributie</b>: maximale beschikbaarheid.</p>
+    <p><b>Interne analyse</b>: wat kan het bedrijf goed/slecht → S en W.</p>
+    <p><b>Interne / externe marketing</b>: gericht op medewerkers / klanten.<span class="ster">*</span></p>
+    <p><b>Just-in-time</b>: op tijd leveren, minimale voorraad.<span class="ster">*</span></p>
+    <div class="letter">K</div>
+    <p><b>Kernproduct</b>: het basisvoordeel.</p>
+    <p><b>Klantloyaliteit</b>: attitudinaal en gedragsmatig.</p>
+    <p><b>Klanttevredenheid</b>: ervaring maakt verwachting waar.<span class="ster">*</span></p>
+    <p><b>Klantwaarde</b>: voordelen − kosten.</p>
+    <p><b>Kostenleiderschap</b>: laagste kosten, lage prijs.</p>
+    <p><b>Kostprijs / marktprijs</b>: kosten om te maken / gangbare prijs.<span class="ster">*</span></p>
+    <p><b>KPI</b>: meet de voortgang naar een doel.</p>
+    <div class="letter">L – M</div>
+    <p><b>Labeling</b>: informatie en wettelijke eisen.</p>
+    <p><b>Logistiek</b>: transport, opslag, voorraadbeheer.</p>
+    <p><b>Macro / meso / micro</b>: PESTEL / klanten, concurrenten / organisatie.</p>
+    <p><b>Marketing</b>: waarde creëren, communiceren en leveren.</p>
+    <p><b>Marketingaudit</b>: grondige doorlichting van de marketing.</p>
+    <p><b>Marketingcontrole</b>: jaarplan, winstgevendheid, efficiëntie, strategisch.</p>
+    <p><b>Marketing convergence</b>: online en offline komen samen.</p>
+    <p><b>Marketingmix</b>: 4P's + people, process, presence = 7P's.</p>
+    <p><b>Marketingoriëntaties</b>: productie, verkoop, marketing, maatschappelijk, digitaal.</p>
+    <p><b>Marktontwikkeling / -penetratie</b>: bestaand product naar nieuwe markt / meer in bestaande markt.</p>
+    <p><b>Markttest</b>: testen in een beperkte markt.</p>
+    <p><b>Maslow</b>: fysiologisch, veiligheid, sociaal, waardering, zelfontplooiing.<span class="ster">*</span></p>
+    <p><b>Merk</b>: naam, symbool, ontwerp of combinatie.</p>
+    <p><b>Merkarchitectuur</b>: hoe merken van een bedrijf georganiseerd zijn.</p>
+    <p><b>Merkassociaties / -bekendheid</b>: waar je aan denkt / hoeveel mensen het kennen.</p>
+    <p><b>Merkbelofte</b>: wat het merk belooft.</p>
+    <p><b>Merkextensie</b>: bestaand merk in nieuwe categorie.</p>
+    <p><b>Merkidentiteit / -imago</b>: wat het merk uitstraalt / hoe klanten het zien.<span class="ster">*</span></p>
+    <p><b>Merkpersoonlijkheid</b>: menselijke eigenschappen van een merk.</p>
+    <p><b>Merktrouw / merkadvocacy</b>: steeds het merk kiezen / actief aanbevelen.</p>
+    <p><b>Micromarketing</b>: hyperpersonalisatie.</p>
+    <p><b>Moments of truth</b>: cruciale contactmomenten.</p>
+    <p><b>Multichannel / omnichannel</b>: kanalen los / naadloos geïntegreerd.</p>
+    <p><b>Multivariabele segmentatie</b>: criteria combineren.</p>
+    <div class="letter">N – O</div>
+    <p><b>Niche</b>: klein, specifiek segment.<span class="ster">*</span></p>
+    <p><b>NPD</b>: nieuwe productontwikkeling in 6 stappen.</p>
+    <p><b>NPS</b>: % promoters (9–10) − % detractors (0–6).</p>
+    <div class="letter">P</div>
+    <p><b>Penetratieprijs</b>: lage introductieprijs voor marktaandeel.<span class="ster">*</span></p>
+    <p><b>Perceptie</b>: hoe consumenten informatie interpreteren.</p>
+    <p><b>Persoonlijke verkoop</b>: één-op-één contact.<span class="ster">*</span></p>
+    <p><b>PESTEL</b>: Political, Economic, Social, Technological, Ecological, Legal.</p>
+    <p><b>PLC</b>: introductie, groei, volwassenheid, neergang.</p>
+    <p><b>Positionering</b>: onderscheidend beeld in de geest van de doelgroep.</p>
+    <p><b>Positioneringskaart</b>: 2 assen, merken, witte vlekken.</p>
+    <p><b>Positioneringsverklaring</b>: voor [doelgroep] is [merk] de [categorie] die [voordeel] biedt, omdat [bewijs].</p>
+    <p><b>Prijsdiscriminatie</b>: andere prijs per segment.</p>
+    <p><b>Prijsdoelstellingen</b>: winst, marktaandeel, overleven.</p>
+    <p><b>Prijselasticiteit</b>: % verandering vraag ÷ % verandering prijs.<span class="ster">*</span></p>
+    <p><b>Private label</b>: huismerk van de retailer.</p>
+    <p><b>Productkwaliteit</b>: functioneel en waargenomen.</p>
+    <p><b>Productontwikkeling</b>: nieuw product, bestaande markt.</p>
+    <p><b>Psychologische prijs</b>: €9,99 in plaats van €10.</p>
+    <p><b>Public relations</b>: earned media en reputatiemanagement.</p>
+    <div class="letter">R</div>
+    <p><b>Reclame</b>: betaalde massacommunicatie.</p>
+    <p><b>Repositionering</b>: positionering aanpassen.</p>
+    <p><b>Retailmarketing</b>: marketing door en voor retailers.</p>
+    <p><b>Retargeting</b>: ads voor eerdere websitebezoekers.</p>
+    <p><b>ROI / ROMI</b>: (opbrengst − kosten) ÷ kosten × 100%.<span class="ster">*</span></p>
+    <p><b>Ruil</b>: beide partijen wisselen waarde uit.</p>
+    <div class="letter">S</div>
+    <p><b>Sales promotion</b>: tijdelijke actie die aanzet tot kopen.<span class="ster">*</span></p>
+    <p><b>SEA / SEO</b>: betaalde zoekadvertenties / organische vindbaarheid.</p>
+    <p><b>Segmentatie</b>: markt opdelen in homogene groepen.</p>
+    <p><b>Selectieve distributie</b>: geselecteerde verkooppunten.</p>
+    <p><b>Service blueprint / design</b>: processen visualiseren / diensten ontwerpen.</p>
+    <p><b>Shopper marketing</b>: beïnvloeden op het verkooppunt.</p>
+    <p><b>SMART</b>: specifiek, meetbaar, acceptabel, realistisch, tijdgebonden.</p>
+    <p><b>Social commerce</b>: kopen via sociale media.</p>
+    <p><b>Stakeholders</b>: klanten, leveranciers, distributeurs, maatschappij.</p>
+    <p><b>STP</b>: segmentatie, targeting, positionering.</p>
+    <p><b>Supply chain</b>: van grondstof tot consument.</p>
+    <p><b>SWOT</b>: Strengths, Weaknesses (intern), Opportunities, Threats (extern).</p>
+    <div class="letter">T – Z</div>
+    <p><b>Targeting</b>: kiezen welke segmenten je bedient.</p>
+    <p><b>Touchpoint</b>: contactmoment tussen klant en organisatie.</p>
+    <p><b>TQM en ISO</b>: kwaliteitsmanagement.</p>
+    <p><b>Uitgebreid product</b>: extra's en service.</p>
+    <p><b>Undifferentiated targeting</b>: één aanbod voor iedereen.</p>
+    <p><b>UGC</b>: content die klanten zelf maken.</p>
+    <p><b>USP</b>: uniek voordeel ten opzichte van concurrenten.</p>
+    <p><b>Value-based pricing</b>: prijs op basis van waarde voor de klant.</p>
+    <p><b>Verpakking</b>: bescherming, communicatie, beleving.</p>
+    <p><b>Waardeketen</b>: alle activiteiten, waar ontstaat waarde?<span class="ster">*</span></p>
+    <p><b>Waardepropositie</b>: belofte van waarde aan de klant.</p>
+    <p><b>Werkelijk product</b>: de fysieke kenmerken.</p>
+    <p><b>Witte vlek</b>: onbediend segment op de positioneringskaart.</p>
+    <p><b>Yield management</b>: prijs en capaciteit afstemmen op vraag.</p>
+    <p><b>ZMOT</b>: online informatie zoeken vóór de aankoop.</p>
+  </div>
+</section>
+
+</body>
+</html>

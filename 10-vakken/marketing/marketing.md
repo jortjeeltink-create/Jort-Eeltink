@@ -15,7 +15,10 @@ Alle lesstof, flashcards, quiz, hand-outs, het marketingplan GreenRide en oefent
 <!-- planner: relevante regels uit [[agenda]] + leerplanning -->
 - **Casetentamen** (135 minuten): toepassing van marketingconcepten op een casus. Stof: alle lespresentaties, de praktijkopdrachten en Tuten (2025). Hulpmiddelen: n.v.t. (volgens het proeftentamen: geen woordenboek, wel een niet-grafische rekenmachine). 📅 2026-12-08
 
-## Tentamenboekje (A4, om te printen)
+## Samenvatting (A4, om te printen)
+[[marketing-samenvatting.pdf]]: korte samenvatting van 16 pagina's met alleen de leerstof: alle modellen op één pagina, de 10 onderwerpen kort en bondig, tips voor het tentamen en alle begrippen van A tot Z. Bron-HTML: `marketing-samenvatting.html`.
+
+## Tentamenboekje (uitgebreide versie)
 [[marketing-tentamenboekje.pdf]]: alle stof van LW01–LW11 in één boekje: het tentamen in het kort, leerplan, alle modellen op één pagina, 10 delen stof, het proeftentamen met voorbeeldantwoorden, alle begrippen van A tot Z en een laatste check. Bron-HTML: `marketing-tentamenboekje.html`.
 
 ## Leerdoelen

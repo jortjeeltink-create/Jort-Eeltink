@@ -8,7 +8,7 @@ bijgewerkt: 2026-11-10
 
 ## ⏰ Binnenkort
 <!-- planner: eerstvolgende 5 toetsen en deadlines uit [[agenda]] -->
-- **Toets** [[marketing]]: casetentamen 📅 2026-12-08 · leren met [[marketing-tentamenboekje.pdf]]
+- **Toets** [[marketing]]: casetentamen 📅 2026-12-08 · leren met [[marketing-samenvatting.pdf]]
 
 ## 🧰 Sites
 - [Marketing Studio](https://claude.ai/artifact/TLsLKBFCsjN7SgDfx3PaBZ): lesstof, oefenen, hand-outs en oefententamens voor [[marketing]]
